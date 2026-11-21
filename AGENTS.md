@@ -16,12 +16,12 @@
 ## Project Structure
 
 ```
-index.js              — MCP entry point; imports `authTools`, `calendarTools`, `emailTools`, `folderTools`, `rulesTools` and combines them into `TOOLS`
+index.js              — MCP entry point; imports `registerAuthTools`, `registerCalendarTools`, `registerEmailTools`, `registerFolderTools`, `registerRulesTools`, `registerContactsTools`, `registerMailboxTools`, `registerTasksTools` and calls them to register tools
 config.js             — all constants: field selections, pagination, auth, timezone, response format
 outlook-auth-server.js — standalone Express OAuth server
 
 auth/
-  index.js            — exports `authTools`, `ensureAuthenticated`, `tokenManager`
+  index.js            — exports `registerAuthTools`, `ensureAuthenticated`, `tokenManager`
   tools.js            — auth tool definitions (`about`, `authenticate`, `check-auth-status`)
   token-manager.js    — token load/save/refresh logic
   oauth-server.js     — OAuth callback/exchange helpers
@@ -53,7 +53,7 @@ scripts/              — CLI & debug one-off scripts (not imported by app modul
 ## Key Patterns
 
 - **CommonJS** (`require` / `module.exports`) — no ESM
-- **Module pattern**: each module `index.js` exports a `{module}Tools` array plus handlers
+- **Module pattern**: each module `index.js` exports a `register{Module}Tools(server)` function plus handlers
 - **Tool shape**: `{ name, description, inputSchema, handler }`
 - **Constants**: keep field selections, defaults, limits, and URLs centralized in `config.js`
 - **Logging**: use `console.error()` for diagnostics (stdout is reserved for MCP protocol traffic)
